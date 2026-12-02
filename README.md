@@ -9,14 +9,23 @@ Plugin, mods e resource oficiais da [SafyPay](https://safypay.store). Eles entre
 
 O jeito mais fácil de baixar é pelo painel da SafyPay, em **Configurações > Integrações > Minecraft > Baixar plugin ou mod**. Lá você escolhe a plataforma e a versão do jogo, e o painel indica o arquivo certo.
 
-### Versão atual: 1.3.0
+### Versões atuais: plugin 1.4.0 e mods 1.3.0
 
 | Arquivo | Plataforma | Minecraft |
 | --- | --- | --- |
-| [`SafyPay-1.3.0.jar`](v1.3.0/SafyPay-1.3.0.jar) | Paper e Purpur (plugin, com loja no jogo via `/loja`) | 1.20 a 26.3 |
+| [`SafyPay-1.4.0.jar`](v1.4.0/SafyPay-1.4.0.jar) | Paper e Purpur (plugin, com loja no jogo via `/loja`) | 1.20 a 26.3 |
 | [`SafyPay-1.3.0-fabric.jar`](v1.3.0/SafyPay-1.3.0-fabric.jar) | Fabric (mod, precisa do Fabric API) | 1.20 a 26.3 |
 | [`SafyPay-1.3.0-forge.jar`](v1.3.0/SafyPay-1.3.0-forge.jar) | Forge (mod) | 1.20 a 26.3, menos 1.20.5 e 1.21.2 |
 | [`SafyPay-1.3.0-neoforge.jar`](v1.3.0/SafyPay-1.3.0-neoforge.jar) | NeoForge (mod) | 1.20.2 a 26.3 |
+
+### Novidades do plugin 1.4.0
+
+- **Loja automática**: o plugin lê os cargos do LuckPerms, os kits do EssentialsX e a economia (Vault com EssentialsX ou CMI, ou PlayerPoints) e manda para a SafyPay, que sugere os produtos com os comandos de entrega prontos. No painel: **Configurações > Loja automática**. Para mandar de novo: `/safypay catalogo` (permissão `safypay.admin`).
+- Cargos de equipe, o cargo padrão e cargos com `*`, OP, modo criativo ou espectador (`gamemode`, `gmc`, `gmsp`), curingas, gerência de permissões ou comandos de administração nunca são enviados como produto.
+- **Recompensa da meta** (opcional, desligada por padrão): quando a meta da loja bate, o servidor anuncia no chat e roda os comandos escolhidos pelo lojista, uma vez por período.
+- Comandos `kit` e `essentials:kit` também guardam no baú virtual o que não couber no inventário.
+
+A versão anterior do plugin continua em [`v1.3.0/`](v1.3.0/).
 
 ### Instalação
 
