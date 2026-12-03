@@ -1,8 +1,9 @@
 # SafyPay para servidores de jogo
 
-Plugin, mods e resource oficiais da [SafyPay](https://safypay.store). Eles entregam no servidor o que o jogador comprou na loja, logo depois que o pagamento é confirmado.
+Plugin, mods, addon e resource oficiais da [SafyPay](https://safypay.store). Eles entregam no servidor o que o jogador comprou na loja, logo depois que o pagamento é confirmado.
 
 - [Minecraft](#minecraft): plugin Paper e mods Fabric, Forge e NeoForge.
+- [Minecraft Bedrock](#minecraft-bedrock): addon para servidores 100% Bedrock (Bedrock Dedicated Server).
 - [FiveM (GTA RP)](#fivem-gta-rp): resource em Lua para QBCore, QBox, ESX e vRP.
 
 ## Minecraft
@@ -35,6 +36,33 @@ A versão anterior do plugin continua em [`v1.3.0/`](v1.3.0/).
 
 Os mods só precisam estar no servidor. Quem joga entra sem instalar nada.
 
+## Minecraft Bedrock
+
+Para servidores feitos só em Bedrock, no Bedrock Dedicated Server, sem Geyser. Servidor Java com Geyser usa o plugin ou o mod acima. O addon não funciona em Realms nem em mundo aberto pelo jogo.
+
+O jeito mais fácil de baixar é pelo painel da SafyPay, em **Configurações > Integrações > Minecraft > Servidor Bedrock puro > Baixar addon Bedrock (.zip)**.
+
+### Versão atual: 1.0.0
+
+| Arquivo | Onde roda |
+| --- | --- |
+| [`SafyPay-Bedrock-1.0.0.zip`](bedrock/v1.0.0/SafyPay-Bedrock-1.0.0.zip) | Bedrock Dedicated Server com o experimento Beta APIs ligado no mundo |
+
+### Instalação
+
+1. Extraia o zip na pasta do servidor. Ele cria `behavior_packs/SafyPay` e `config/51a95218-e1da-4f8c-a92c-ffa26fc8edf5/`.
+2. Ative o pacote em `worlds/<mundo>/world_behavior_packs.json`:
+
+   ```json
+   [ { "pack_id": "354b6198-d6ae-4821-b4fe-e907ed051067", "version": [1, 0, 0] } ]
+   ```
+
+3. Ligue o experimento **Beta APIs** no mundo (o HTTP do servidor ainda é beta no Bedrock).
+4. No painel da SafyPay, clique em **Gerar chave do addon** e cole o bloco no `secrets.json`.
+5. Preencha `serverAddress` em `variables.json` e reinicie. No jogo, um operador confere com `/scriptevent safypay:status`.
+
+O passo a passo completo está no `LEIA-ME.txt` do zip e na [documentação](https://safypay.store/documentacao/#bedrock).
+
 ## FiveM (GTA RP)
 
 O jeito mais fácil de baixar é pelo painel da SafyPay, em **Configurações > Integrações > FiveM > Baixar resource (.zip)**.
@@ -62,7 +90,7 @@ O passo a passo completo está na [documentação](https://safypay.store/documen
 
 ## Conferir o arquivo
 
-Os hashes SHA-256 de cada versão ficam em `v<versão>/SHA256SUMS.txt` (Minecraft) e `fivem/v<versão>/SHA256SUMS.txt` (FiveM):
+Os hashes SHA-256 de cada versão ficam em `v<versão>/SHA256SUMS.txt` (Minecraft Java), `bedrock/v<versão>/SHA256SUMS.txt` (Minecraft Bedrock) e `fivem/v<versão>/SHA256SUMS.txt` (FiveM):
 
 ```
 sha256sum -c SHA256SUMS.txt
